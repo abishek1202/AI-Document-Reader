@@ -1,0 +1,35 @@
+[
+    {
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "file_size_kb": 9.66,
+        "created_time": "2026-07-09 10:57:41",
+        "modified_time": "2026-07-09 10:58:04",
+        "file_hash": "45e46413ee780e0ae72f8d9551ed19b0",
+        "document_id": 1,
+        "source": "Local Storage"
+    },
+    {
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "file_size_kb": 28.97,
+        "created_time": "2026-07-08 12:04:53",
+        "modified_time": "2026-05-13 13:46:45",
+        "file_hash": "ae668dbb05ea5e3ea48cee5c839a7f5f",
+        "document_id": 2,
+        "source": "Local Storage"
+    },
+    {
+        "file_name": "Insights.pdf",
+        "file_path": "documents\\Insights.pdf",
+        "file_type": ".pdf",
+        "file_size_kb": 164.41,
+        "created_time": "2026-07-08 17:06:22",
+        "modified_time": "2026-07-08 17:07:08",
+        "file_hash": "2ab4da12fc90320c792d053f0c32cd82",
+        "document_id": 3,
+        "source": "Local Storage"
+    }
+]

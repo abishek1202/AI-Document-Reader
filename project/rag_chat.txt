@@ -1,0 +1,228 @@
+import json
+import time
+import faiss
+import requests
+import numpy as np
+
+from sentence_transformers import SentenceTransformer
+
+# ======================================
+# CONFIGURATION
+# ======================================
+
+INDEX_FILE = "vector_db/faiss_index.bin"
+METADATA_FILE = "vector_db/metadata.json"
+
+TOP_K = 3
+
+OLLAMA_URL = "http://localhost:11434/api/generate"
+
+# ======================================
+# LOAD EMBEDDING MODEL
+# ======================================
+
+print("Loading Embedding Model...")
+
+model = SentenceTransformer(
+    "BAAI/bge-small-en-v1.5"
+)
+
+print("Model Loaded")
+
+# ======================================
+# LOAD FAISS DATABASE
+# ======================================
+
+def load_database():
+
+    index = faiss.read_index(
+        INDEX_FILE
+    )
+
+    with open(
+        METADATA_FILE,
+        "r",
+        encoding="utf-8"
+    ) as f:
+
+        metadata = json.load(f)
+
+    return index, metadata
+
+# ======================================
+# RETRIEVE DOCUMENTS
+# ======================================
+
+def retrieve_documents(question):
+
+    index, metadata = load_database()
+
+    query_vector = model.encode([question])
+
+    query_vector = np.array(
+        query_vector,
+        dtype=np.float32
+    )
+
+    distances, indices = index.search(
+        query_vector,
+        TOP_K
+    )
+
+    context = ""
+    sources = []
+
+    for idx in indices[0]:
+        item = metadata[int(idx)]
+
+        context += item["chunk_text"]
+        context += "\n\n"
+
+        sources.append({
+            "file_name": item["file_name"],
+            "chunk_id": item["chunk_id"]
+        })
+
+    return context, sources
+
+# ======================================
+# ASK LLAMA3
+# ======================================
+
+def ask_llama(prompt):
+
+    response = requests.post(
+
+        OLLAMA_URL,
+
+        json={
+
+            "model": "llama3",
+
+            "prompt": prompt,
+
+            "stream": False
+        }
+    )
+
+    result = response.json()
+
+    return result["response"]
+
+# ======================================
+# RAG PIPELINE
+# ======================================
+
+def rag(question):
+
+    start_time = time.time()
+
+    context, sources = retrieve_documents(
+        question
+    )
+
+    final_prompt = f"""
+
+You are an AI Document Reader.
+
+Rules:
+
+1. Answer only from provided context.
+2. Do not make assumptions.
+3. If information is unavailable,
+   say:
+
+   "Answer not found in documents."
+
+----------------------------
+
+CONTEXT:
+
+{context}
+
+----------------------------
+
+QUESTION:
+
+{question}
+
+----------------------------
+
+ANSWER:
+
+"""
+
+    answer = ask_llama(
+        final_prompt
+    )
+
+    end_time = time.time()
+
+    execution_time = round(
+        end_time - start_time,
+        2
+    )
+
+    return (
+        answer,
+        sources,
+        execution_time
+    )
+
+# ======================================
+# TESTING MENU
+# ======================================
+
+def run_chatbot():
+
+    print("\n")
+    print("=" * 60)
+    print("AI DOCUMENT READER")
+    print("=" * 60)
+
+    while True:
+
+        question = input(
+            "\nAsk Question (exit to quit): "
+        )
+
+        if question.lower() == "exit":
+            break
+
+        answer, sources, timing = rag(
+            question
+        )
+
+        print("\n")
+        print("=" * 60)
+        print("ANSWER")
+        print("=" * 60)
+
+        print(answer)
+
+        print("\nSources")
+
+        print("-" * 60)
+
+        for src in sources:
+
+            print(
+                f"File: {src['file_name']} "
+                f"| Chunk: {src['chunk_id']}"
+            )
+
+        print("\nResponse Time")
+
+        print("-" * 60)
+
+        print(
+            f"{timing} Seconds"
+        )
+
+# ======================================
+# MAIN
+# ======================================
+
+if __name__ == "__main__":
+
+    run_chatbot()

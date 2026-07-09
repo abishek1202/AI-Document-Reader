@@ -1,0 +1,146 @@
+[
+    {
+        "document_id": 1,
+        "chunk_id": 0,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "Business Analyst Reference Guide Sample document for QA, RAG, and analyst-assistant testing. Role Overview A Business Analyst bridges business stakeholders and technical teams. Key responsibilities include requirement gathering, process analysis, stakeholder communication, documentation, solution evaluation, and benefits tracking. Requirement Types Functional requirements describe what a system should do. Non-functional requirements describe quality attributes such as performance, security, reli"
+    },
+    {
+        "document_id": 1,
+        "chunk_id": 1,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "ity attributes such as performance, security, reliability, scalability, and usability. Project Lifecycle Typical phases include Initiation, Planning, Analysis, Design, Development, Testing, Deployment, and Maintenance. Stakeholder Management Stakeholders may include sponsors, customers, users, project managers, developers, testers, and operations teams. Stakeholder mapping often uses influence and interest matrices. Agile Analysis Agile teams use user stories, product backlogs, sprint planning, "
+    },
+    {
+        "document_id": 1,
+        "chunk_id": 2,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": " user stories, product backlogs, sprint planning, backlog refinement, reviews, and retrospectives. User story format: As a user, I want a capability so that I receive a benefit. Key Metrics Examples include ROI, defect rate, customer satisfaction, cycle time, lead time, conversion rate, and requirement stability index. Tools Common tools include Jira, Azure DevOps, Confluence, Power BI, Excel, SQL, Visio, Miro, and Tableau. SWOT Analysis Strengths and weaknesses are internal factors, while oppor"
+    },
+    {
+        "document_id": 1,
+        "chunk_id": 3,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "s and weaknesses are internal factors, while opportunities and threats are external factors. Risk Management Risks are identified, analyzed, assigned owners, mitigated, monitored, and reviewed periodically. Data Analysis Business analysts frequently use SQL, dashboards, data visualization, KPIs, and trend analysis to support decisions. Case Study: Online Retail Platform A retail company experienced a 15% decline in customer retention. Analysis revealed slow checkout performance, limited payment "
+    },
+    {
+        "document_id": 1,
+        "chunk_id": 4,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "vealed slow checkout performance, limited payment options, and poor mobile usability. The analyst recommended checkout optimization, digital wallet integration, and mobile redesign. After implementation, checkout time decreased by 40%, customer satisfaction increased from 78% to 90%, and retention improved by 12% within six months. Key Facts - 15% decline in retention before project - 40% reduction in checkout time after improvements - Customer satisfaction improved from 78% to 90% - Retention i"
+    },
+    {
+        "document_id": 1,
+        "chunk_id": 5,
+        "file_name": "Business_Analyst_Reference_Guide.pdf",
+        "file_path": "documents\\Business_Analyst_Reference_Guide.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "atisfaction improved from 78% to 90% - Retention improved by 12% within six months - Digital wallets were introduced as a payment option"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 0,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "Enterprise Data Analytics Project – Data Analyst Workflow OBJECTIVE FOR DATA ANALYSTS Enable business decision-making by analyzing enterprise data, defining KPIs, building dashboards, generating insights, and supporting predictive analytics. -------------------------------------------------- 1. REQUIREMENT UNDERSTANDING What Analysts Do: - Interact with Business Analysts and stakeholders - Understand business problems - Identify key metrics (KPIs) Examples: - Sales growth percentage - Customer c"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 1,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": ") Examples: - Sales growth percentage - Customer churn rate - Revenue trends - Employee attrition Deliverables: - KPI Definition Document - Business Use Case List -------------------------------------------------- 2. DATA UNDERSTANDING What Analysts Do: - Study data sources (ERP, CRM, HRMS, APIs, Excel) - Understand data structures - Identify required datasets Tasks: - Data profiling (missing values, data types) - Identify relationships - Check data quality Deliverables: - Data Mapping Document "
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 2,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "ata quality Deliverables: - Data Mapping Document - Data Quality Report -------------------------------------------------- 3. DATA PREPARATION What Analysts Do: - Define transformation requirements - Work with ETL team Tasks: - Filtering and aggregation - Applying business logic Examples: - Convert raw sales data to monthly revenue - Combine customer data from systems Deliverables: - Business Transformation Logic - ETL Data Requirements -------------------------------------------------- 4. DATA "
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 3,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "----------------------------------------- 4. DATA MODELING What Analysts Do: - Design analytical data models Concepts: - Fact Tables (transactions) - Dimension Tables (customer, product, time) Tasks: - Define relationships - Create calculated measures Deliverables: - Data Model Design - KPI Logic Document -------------------------------------------------- 5. EXPLORATORY DATA ANALYSIS (EDA) What Analysts Do: - Analyze historical data Tasks: - Trend analysis - Segmentation - Correlation analysis T"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 4,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "d analysis - Segmentation - Correlation analysis Tools: - SQL, Excel, Python Deliverables: - Insight Reports - Analysis Summary -------------------------------------------------- 6. DASHBOARD DESIGN What Analysts Do: - Define visualization requirements Dashboards: - Sales, Financial, Customer, HR, Operations Tasks: - Define layout - Suggest charts (bar, line, KPI cards) Deliverables: - Dashboard Wireframes - Visualization Plan -------------------------------------------------- 7. DASHBOARD VALID"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 5,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "------------------------------- 7. DASHBOARD VALIDATION What Analysts Do: - Validate dashboards Tasks: - Verify KPI accuracy - Cross-check with data Deliverables: - Validation Report - Issue Log -------------------------------------------------- 8. INSIGHT GENERATION What Analysts Do: - Generate insights - Provide recommendations Examples: - Revenue increased due to Product - High churn in Region Deliverables: - Insight Reports - Executive Summary ------------------------------------------------"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 6,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "y -------------------------------------------------- 9. CONTINUOUS IMPROVEMENT What Analysts Do: - Monitor dashboards and KPIs Tasks: - Track performance - Suggest improvements Deliverables: - KPI Reports - Enhancement Requests -------------------------------------------------- OVERALL WORKFLOW Requirement Understanding → Data Understanding → Data Preparation → Data Modeling → EDA → Dashboard Design → Validation → Insight Generation → AI Support → Continuous Improvement -------------------------"
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 7,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "→ Continuous Improvement -------------------------------------------------- ANALYST RESPONSIBILITIES SUMMARY - Understand business needs - Define KPIs - Analyze data - Design dashboards - Generate insights - Validate reports - Support AI team -------------------------------------------------- FINAL NOTE Data Analysts act as a bridge between business and technology, ensuring data is meaningful, insights are actionable, and dashboards reflect real business value."
+    },
+    {
+        "document_id": 2,
+        "chunk_id": 8,
+        "file_name": "Data_Analyst_Workflow.docx",
+        "file_path": "documents\\Data_Analyst_Workflow.docx",
+        "file_type": ".docx",
+        "chunk_text": "business value."
+    },
+    {
+        "document_id": 3,
+        "chunk_id": 0,
+        "file_name": "Insights.pdf",
+        "file_path": "documents\\Insights.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "Insights – Sales Dashboard 1. Excel: Clean_Dataseet 2. Dashboard: Dashboard 3. Report: Insighs Dashboard Snapshot: • Average Order Value: 22.10k • Total Revenue: 332k • Sum of Quantity: 24 Business Insights 1. Best Performing Category: Electronics is the best-performing category. • Electronics contributes the highest revenue (0.21M) compared to Furniture and Fashion. • High-value products such as Laptops and Mobiles significantly increase overall revenue. 2. Region to Focus On: North region shou"
+    },
+    {
+        "document_id": 3,
+        "chunk_id": 1,
+        "file_name": "Insights.pdf",
+        "file_path": "documents\\Insights.pdf",
+        "file_type": ".pdf",
+        "chunk_text": " revenue. 2. Region to Focus On: North region should be the primary focus. • North contributes the largest share of total revenue (39.8%). • It consistently outperforms other regions like South, East, and West. • High customer spending is observed in this region, especially for Electronics. 3. Sales Trends & Seasonality: • Revenue shows fluctuations over time. • Sales peak in mid-January, followed by a gradual decline toward early February. Business risk • Revenue is heavily dependent on Electro"
+    },
+    {
+        "document_id": 3,
+        "chunk_id": 2,
+        "file_name": "Insights.pdf",
+        "file_path": "documents\\Insights.pdf",
+        "file_type": ".pdf",
+        "chunk_text": "ess risk • Revenue is heavily dependent on Electronics category and North region. Other categories (Fashion, Furniture) and regions contribute significantly less. Any drop in Electronics demand or North region performance could heavily affect total revenue."
+    }
+]
