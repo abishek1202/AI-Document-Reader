@@ -1,6 +1,6 @@
 AI DOCUMENT READER
 
-Day 1:Requirement Analysis & Data Source
+**Requirement Analysis & Data Source**
 Objective
 Build an AI-powered Document Reader using RAG architecture to answer questions from uploaded documents. The objective of this project is to build an AI-powered Document Reader capable of understanding, indexing, and answering questions from uploaded documents using Retrieval-Augmented Generation (RAG).
 The system will:
