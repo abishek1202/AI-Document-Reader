@@ -56,7 +56,7 @@ def load_database():
 # DOCUMENT RETRIEVAL
 # ==========================================
 
-def retrieve_documents(question):
+def retrieve_documents(question):    # used for retrieving relevant documents based on the user's question using chunk embeddings and a FAISS index for similarity search
 
     index, metadata = load_database()
 
@@ -97,9 +97,9 @@ def retrieve_documents(question):
             "chunk_id": item["chunk_id"]
         })
 
-    context = "\n\n" + ("-" * 80) + "\n\n".join(context_parts)
+    context = "\n\n" + ("-" * 80) + "\n\n".join(context_parts)  # join the retrieved context parts into a single string with separators like "SOURCE FILE" and "CHUNK ID" for clarity, 
 
-    score = float(distances[0][0])
+    score = float(distances[0][0])              # store the distance score of the most relevant chunk for later use in evaluating the quality of the retrieved context
 
     return context, sources, score
 
@@ -110,12 +110,12 @@ def retrieve_documents(question):
 
 def ask_llama(prompt):
 
-    response = requests.post(
+    response = requests.post(            # used to send a POST request to the OLLAMA API
         OLLAMA_URL,
         json={
             "model": "llama3",
             "prompt": prompt,
-            "stream": False,
+            "stream": False,            # used to specify whether the response should be streamed or returned as a single response, set to False for this implementation
             "options": {
                 "temperature": 0.2,
                 "top_p": 0.9
@@ -126,7 +126,7 @@ def ask_llama(prompt):
 
     response.raise_for_status()
 
-    answer = response.json()["response"]
+    answer = response.json()["response"]    # used for extracting the generated response from the OLLAMA API's JSON response to text format for further processing and display
 
     return (
         answer
@@ -140,7 +140,7 @@ def ask_llama(prompt):
 # QUERY ROUTER
 # ==========================================
 
-def route_query(question):
+def route_query(question):      # used for determining whether the user's question is related to documents or general knowledge by checking for specific keywords in the question
 
     document_keywords = [
 
@@ -178,9 +178,9 @@ def route_query(question):
 # DOCUMENT RAG
 # ==========================================
 
-def document_rag(question):
+def document_rag(question):     # use for finally answering the user's question by retrieving relevant documents and generating a professional answer based on the retrieved context, while also providing sources for reference                     
 
-    context, sources, score = retrieve_documents(
+    context, sources, score = retrieve_documents(       # context-retrieve document content, sources-retrieve source information, score-retrieve distance score for evaluating relevance
         question
     )
 
@@ -243,7 +243,7 @@ Formatting Rules:
 - Keep responses professional.
 
 QUESTION:
-{question}
+{question}      
 
 ANSWER:
 """
@@ -255,9 +255,9 @@ ANSWER:
 # AGENTIC RAG
 # ==========================================
 
-def agentic_rag(question):
+def agentic_rag(question):    # act as give answer to the user's question by determining the appropriate route (document retrieval or general chat) and
 
-    start = time.time()
+    start = time.time()         # measure the time taken to process the question for performance evaluation
 
     route = route_query(question)
 

@@ -1,9 +1,9 @@
 import os
 import json
-import faiss
+import faiss  # used for save vector embeddings and search for similar embeddings
 import numpy as np
 
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import SentenceTransformer # used to transform text into vector embeddings
 
 # ==========================================
 # CONFIGURATION
@@ -60,17 +60,17 @@ def load_chunks():
 def generate_embeddings(chunks):
 
     texts = [
-        chunk["chunk_text"]
-        for chunk in chunks
+        chunk["chunk_text"]     # extract the chunk text from each chunk
+        for chunk in chunks     # iterate over each chunk in the list of chunks
     ]
 
     embeddings = model.encode(
-        texts,
-        show_progress_bar=True
+        texts,                  # encode the list of chunk texts into vector embeddings
+        show_progress_bar=True  # 
     )
 
     return np.array(
-        embeddings,
+        embeddings,             # convert the list of embeddings into a numpy array for efficient storage and computation
         dtype=np.float32
     )
 
@@ -80,13 +80,13 @@ def generate_embeddings(chunks):
 
 def create_faiss_index(embeddings):
 
-    dimension = embeddings.shape[1]
+    dimension = embeddings.shape[1]     # shape[1] gives the number of columns in the embeddings array, which corresponds to the dimensionality of the vector embeddings
 
-    index = faiss.IndexFlatL2(
+    index = faiss.IndexFlatL2(          # create a FAISS index for efficient similarity search using L2 distance (Euclidean distance) as the metric for comparing vector embeddings
         dimension
     )
 
-    index.add(embeddings)
+    index.add(embeddings)               # add the vector embeddings to the FAISS index for later retrieval and similarity search
 
     return index
 
@@ -125,17 +125,17 @@ def save_vector_db(index, metadata):
 
 def load_vector_db():
 
-    index = faiss.read_index(
+    index = faiss.read_index(       # read the FAISS index from the specified file path and load it into memory for similarity search operations
         INDEX_FILE
     )
 
     with open(
-        METADATA_FILE,
+        METADATA_FILE,              # read the metadata JSON file from the specified file path and load it into memory for retrieving information about the stored chunks
         "r",
         encoding="utf-8"
     ) as f:
 
-        metadata = json.load(f)
+        metadata = json.load(f)     # load the metadata from the JSON file into a Python object for later use in displaying search results and retrieving chunk information
 
     return index, metadata
 
@@ -145,18 +145,16 @@ def load_vector_db():
 
 def search_documents(query):
 
-    index, metadata = load_vector_db()
+    index, metadata = load_vector_db()          # load the FAISS index and metadata from the vector database for performing similarity search operations based on the provided query
 
-    query_embedding = model.encode(
-        [query]
-    )
+    query_embedding = model.encode([query])     # encode the input query into a vector embedding to perform similarity search against the stored chunk embeddings in the FAISS index
 
     query_embedding = np.array(
-        query_embedding,
+        query_embedding,                        # convert the query embedding into a numpy array  to ensure compatibility with the FAISS index for similarity search operations
         dtype=np.float32
     )
 
-    distances, indices = index.search(
+    distances, indices = index.search(           # search the FAISS index for the top K most similar vector embeddings to the query embedding, returning the distances and indices of the matching chunks in the metadata
         query_embedding,
         TOP_K
     )
@@ -164,7 +162,7 @@ def search_documents(query):
     print("\nTop Results")
     print("=" * 50)
 
-    for i, idx in enumerate(indices[0]):
+    for i, idx in enumerate(indices[0]):        # i maintains the rank of the result, while idx retrieves the corresponding index of the chunk in the metadata for displaying relevant information about the search results
 
         result = metadata[idx]
 

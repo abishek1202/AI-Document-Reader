@@ -38,14 +38,14 @@ def extract_pdf(path):
     text = ""
 
     try:
-        with pdfplumber.open(path) as pdf:
+        with pdfplumber.open(path) as pdf:                  #pdfplumber is used to open the PDF file
 
-            for page_num, page in enumerate(pdf.pages):
+            for page_num, page in enumerate(pdf.pages):     #enumerate is used to loop through each page of the PDF file
 
                 page_text = page.extract_text()
 
-                if page_text:
-                    text += page_text + "\n"
+                if page_text:                               # Check if text is found on the page
+                    text += page_text + "\n"                # Append the text from the page with a newline
 
     except Exception as e:
         print(f"PDF Error: {e}")
@@ -62,9 +62,9 @@ def extract_docx(path):
 
         doc = Document(path)
 
-        return "\n".join(
-            para.text
-            for para in doc.paragraphs
+        return "\n".join(               # Join all paragraph texts with a newline
+            para.text                   # Extract text from each paragraph
+            for para in doc.paragraphs  # checking each paragraph in the document
         )        
         {
           "reportMissingTypeStubs": "none"
@@ -148,13 +148,13 @@ def extract_text(filepath):
 
 def clean_text(text):
 
-    text = text.replace("\n", " ")
+    text = text.replace("\n", " ") # replace newlines with spaces
 
-    text = text.replace("\t", " ")
+    text = text.replace("\t", " ") # replace tabs with spaces
 
-    text = " ".join(text.split())
+    text = " ".join(text.split())  # remove extra spaces
 
-    return text.strip()
+    return text.strip()            # final output with no newlines, tabs, or extra spaces
 
 # ==========================================
 # TEXT CHUNKING
@@ -171,13 +171,13 @@ def chunk_text(
 
     while start < len(text):
 
-        end = start + chunk_size
+        end = start + chunk_size        # 500 is the chunk size, so we take 500 characters from the start index
 
-        chunk = text[start:end]
+        chunk = text[start:end]         # Extract the chunk of text from the start index to the end index like 0 to 500, 450 to 950, etc.
 
-        chunks.append(chunk)
+        chunks.append(chunk)            # Add the chunk to the list of chunks
 
-        start = end - overlap
+        start = end - overlap           # Move the start index to the end index minus the overlap (50) to create overlapping chunks
 
     return chunks
 
@@ -239,7 +239,7 @@ def process_documents():
                     "chunk_text": chunk
 
                 })
-
+ 
             print(
                 f"Chunks Created: {len(chunks)}"
             )
