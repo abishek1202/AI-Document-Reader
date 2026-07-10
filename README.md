@@ -3,15 +3,15 @@ AI DOCUMENT READER
 **Requirement Analysis & Data Source**
 Objective
 Build an AI-powered Document Reader using RAG architecture to answer questions from uploaded documents. The objective of this project is to build an AI-powered Document Reader capable of understanding, indexing, and answering questions from uploaded documents using Retrieval-Augmented Generation (RAG).
-The system will:
-•	Read multiple document formats
-•	Extract text content
-•	Perform OCR on scanned documents
-•	Generate vector embeddings
-•	Store embeddings in FAISS
-•	Retrieve relevant information
-•	Generate answers using Llama3
-•	Provide source references
+•The system will:
+-	Read multiple document formats
+-	Extract text content
+-	Perform OCR on scanned documents
+-	Generate vector embeddings
+-	Store embeddings in FAISS
+-	Retrieve relevant information
+-	Generate answers using Llama3
+-	Provide source references
 
 Supported Formats
 •	PDF
